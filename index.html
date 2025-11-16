@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ارسال شماره به تلگرام</title>
+  <style>
+    body {
+      font-family: "Vazir", sans-serif;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .glass-box {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 100, 0.3);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      text-align: center;
+      width: 320px;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px rgba(0, 255, 100, 0.2); }
+      to { box-shadow: 0 0 25px rgba(0, 255, 100, 0.6); }
+    }
+
+    .video-box {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px rgba(0, 255, 100, 0.5);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    input:focus {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 10px rgba(0, 255, 100, 0.4);
+    }
+
+    button {
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #00ff99, #00cc66);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00cc66, #00ff99);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-box">
+    <div class="video-box">
+      <!-- ویدیو -->
+      <video autoplay muted loop playsinline>
+        <source src="video.mp4" type="video/mp4">
+        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+      </video>
+    </div>
+
+    <p>شماره خود را وارد کنید تا به تلگرام ارسال شود 📩</p>
+    <input type="text" id="phoneNumber" placeholder="شماره خود را وارد کنید" required />
+    <button onclick="sendToTelegram()">ارسال به تلگرام</button>
+  </div>
+
+  <script>
+    function sendToTelegram() {
+      var phone = document.getElementById('phoneNumber').value;
+      if (phone) {
+        var token = "YOUR_BOT_TOKEN_HERE"; // توکن بات خودت
+        var chat_id = "YOUR_CHAT_ID_HERE"; // chat_id خودت
+        var message = "شماره جدید: " + phone;
+
+        var url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${encodeURIComponent(message)}`;
+
+        fetch(url)
+          .then(response => response.json())
+          .then(data => {
+            alert("پیام ارسال شد!");
+            window.location.href = "page2.html";
+          })
+          .catch(error => {
+            alert("خطا در ارسال پیام");
+            console.error(error);
+          });
+      } else {
+        alert("لطفاً شماره خود را وارد کنید");
+      }
+    }
+  </script>
+
+</body>
+</html>
